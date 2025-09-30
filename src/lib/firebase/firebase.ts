@@ -7,10 +7,10 @@ import { getFirestore } from "firebase/firestore";
 const firebaseConfig = {
   "projectId": "educentral-l8ke1",
   "appId": "1:774334856106:web:011bb35027656571e989d3",
-  "storageBucket": "educentral-l8ke1.firebasestorage.app",
-  "apiKey": "AIzaSyAFSH_gMJBL6_fje4y9MLyS68BIdCCfq0I",
+  "storageBucket": "educentral-l8ke1.appspot.com",
+  "apiKey": "AIzaSyB-g0q9yLU0sZTROTRs9I6Gf40q135p4zI",
   "authDomain": "educentral-l8ke1.firebaseapp.com",
-  "measurementId": "",
+  "measurementId": "G-5B9T2MDTSN",
   "messagingSenderId": "774334856106"
 };
 
