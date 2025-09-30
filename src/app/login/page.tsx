@@ -22,6 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Logo } from "@/components/logo";
 import { Separator } from "@/components/ui/separator";
+import { signInWithGoogle, signInWithGithub } from "@/lib/firebase/auth";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -76,6 +77,24 @@ function LoginPageContent() {
     } finally {
       setIsLoading(false);
     }
+  };
+  
+  const handleSocialLogin = async (provider: 'google' | 'github') => {
+      setIsLoading(true);
+      try {
+        if (provider === 'google') await signInWithGoogle();
+        if (provider === 'github') await signInWithGithub();
+      } catch (error) {
+         if (error instanceof Error && error.message !== 'NEXT_REDIRECT') {
+            toast({
+                variant: "destructive",
+                title: "Login Gagal",
+                description: error.message,
+            });
+         }
+      } finally {
+        setIsLoading(false);
+      }
   };
 
   return (
@@ -143,7 +162,7 @@ function LoginPageContent() {
         </div>
 
         <div className="grid grid-cols-3 gap-3">
-            <Button variant="outline" disabled={isLoading}>
+            <Button variant="outline" disabled={isLoading} onClick={() => handleSocialLogin('google')}>
                 <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                     <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.8 0-5.18-1.89-6.03-4.43H2.39v2.84C4.18 20.83 7.82 23 12 23z" />
@@ -152,13 +171,13 @@ function LoginPageContent() {
                 </svg>
                 Google
             </Button>
-            <Button variant="outline" disabled={isLoading}>
+            <Button variant="outline" disabled={isLoading} onClick={() => handleSocialLogin('github')}>
                 <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M12 1.27a11 11 0 00-3.48 21.46c.55.1.73-.24.73-.53v-1.84c-3.03.66-3.67-1.46-3.67-1.46-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.56 1.2 3.18.92.1-.72.38-1.2.7-1.48-2.43-.28-4.98-1.22-4.98-5.42 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3 1.12a10.4 10.4 0 012.73-.37c.91 0 1.83.12 2.73.37 2.08-1.42 3-1.12 3-1.12.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.21-2.55 5.14-5 5.42.39.34.73.98.73 1.98v2.93c0 .29.18.63.73.53A11 11 0 0012 1.27" />
                 </svg>
                 GitHub
             </Button>
-            <Button variant="outline" disabled={isLoading}>
+            <Button variant="outline" disabled={true}>
                  <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M12.032 0L6.24 9.117v10.51h4.087V14.81h3.426v4.817h4.086V9.117L12.032 0zm.01 5.96L15.348 9.1H8.715l3.327-3.14zm-4.142 5.093h8.283v2.164H7.9v-2.164z"/>
                 </svg>
@@ -197,5 +216,3 @@ export default function Page() {
 
   return <LoginPageContent />;
 }
-
-    
