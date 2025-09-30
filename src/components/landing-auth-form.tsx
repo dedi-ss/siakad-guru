@@ -40,16 +40,6 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function LandingAuthForm() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return <Skeleton className="h-[480px] w-full" />;
-  }
-  
   return (
     <Card>
       <CardContent className="p-2">

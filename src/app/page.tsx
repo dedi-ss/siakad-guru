@@ -18,12 +18,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 function ClientOnlySearchForm() {
   const router = useRouter();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
+  
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -48,10 +43,6 @@ function ClientOnlySearchForm() {
     }
   };
 
-  if (!isClient) {
-    return <Skeleton className="h-10 max-w-xs w-full rounded-full" />;
-  }
-
   return (
     <form onSubmit={handleSearch} className="relative max-w-xs w-full">
       <Input
@@ -70,6 +61,12 @@ function ClientOnlySearchForm() {
 
 export default function LandingPage() {
   const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
 
   const navLinkClasses = "px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 rounded-md";
   const activeLinkClasses = "bg-primary text-primary-foreground";
@@ -111,7 +108,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex items-center justify-end flex-1 gap-4">
-                <ClientOnlySearchForm />
+                {isClient ? <ClientOnlySearchForm /> : <Skeleton className="h-10 max-w-xs w-full rounded-full" />}
             </div>
         </div>
       </nav>
@@ -181,7 +178,7 @@ export default function LandingPage() {
 
             {/* Right Content */}
             <aside className="lg:col-span-3 space-y-8">
-               <LandingAuthForm />
+               {isClient ? <LandingAuthForm /> : <Skeleton className="h-[480px] w-full" />}
                <Card>
                 <CardHeader>
                   <CardTitle>Pengumuman</CardTitle>
