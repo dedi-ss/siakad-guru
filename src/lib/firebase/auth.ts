@@ -9,7 +9,6 @@ import {
     onAuthStateChanged as onFirebaseAuthStateChanged,
 } from "firebase/auth";
 import { app } from "./firebase";
-import { redirect } from "next/navigation";
 
 export const auth = getAuth(app);
 
@@ -23,26 +22,19 @@ const handleSocialLogin = async (provider: GoogleAuthProvider | GithubAuthProvid
         
         console.log("Social login successful:", user);
 
-        // After a successful social login, we need to save the user's identity
-        // and redirect them to a default dashboard.
         if (user && user.email) {
              if (typeof window !== 'undefined') {
-                // Save the logged-in user's email to be used by the dashboards.
                 localStorage.setItem('loggedInUser', user.email);
+                // Replace next/navigation redirect with a standard client-side redirect.
+                // This is more reliable for client-side authentication flows.
+                window.location.href = '/dashboard/student';
             }
-             // Redirect to the student dashboard as a default.
-             // This is a more robust approach than trying to guess the role.
-             redirect('/dashboard/student');
         } else {
-            // If for some reason user or email is null, redirect to login.
-            redirect('/login');
+            throw new Error("User data not found after login.");
         }
 
     } catch (error: any) {
         console.error("Social login error:", error.message);
-        // The error "Invalid login provider" suggests a config issue, but the more
-        // likely cause is a subsequent failure in the redirect logic.
-        // Simplifying the logic above should resolve this.
         throw new Error("Failed to sign in. Please try again.");
     }
 };
