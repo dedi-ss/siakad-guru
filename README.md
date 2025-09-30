@@ -4,6 +4,16 @@ This is a NextJS starter in Firebase Studio.
 
 To get started, take a look at `src/app/page.tsx`.
 
+---
+## URL Callback Otorisasi GitHub
+
+**Silakan salin teks di bawah ini dan tempelkan ke kolom "Authorization callback URL" di GitHub.**
+
+```
+https://educentral-l8ke1.firebaseapp.com/__/auth/handler
+```
+---
+
 ## Cara Menghubungkan Proyek ke GitHub
 
 Untuk menyimpan kode Anda dan berkolaborasi dengan orang lain, Anda dapat menghubungkan proyek ini ke repositori GitHub. Berikut adalah langkah-langkahnya:
