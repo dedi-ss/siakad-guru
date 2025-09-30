@@ -22,6 +22,7 @@ import { Loader2 } from "lucide-react";
 import { authenticate, registerUser } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { signInWithGoogle, signInWithGithub } from "@/lib/firebase/auth";
+import { Skeleton } from "./ui/skeleton";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -39,6 +40,16 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
 export function LandingAuthForm() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return <Skeleton className="h-[480px] w-full" />;
+  }
+  
   return (
     <Card>
       <CardContent className="p-2">

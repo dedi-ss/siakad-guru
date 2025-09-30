@@ -13,10 +13,16 @@ import { useRouter, usePathname } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
-export default function LandingPage() {
+function ClientOnlySearchForm() {
   const router = useRouter();
-  const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,7 +47,30 @@ export default function LandingPage() {
       alert("Maaf, yang Anda cari tidak ada di sini");
     }
   };
-  
+
+  if (!isClient) {
+    return <Skeleton className="h-10 max-w-xs w-full rounded-full" />;
+  }
+
+  return (
+    <form onSubmit={handleSearch} className="relative max-w-xs w-full">
+      <Input
+        type="search"
+        name="search"
+        placeholder="Cari..."
+        className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
+      />
+      <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
+        <Search className="h-5 w-5" />
+        <span className="sr-only">Cari</span>
+      </Button>
+    </form>
+  )
+}
+
+export default function LandingPage() {
+  const pathname = usePathname();
+
   const navLinkClasses = "px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 rounded-md";
   const activeLinkClasses = "bg-primary text-primary-foreground";
 
@@ -82,18 +111,7 @@ export default function LandingPage() {
             </div>
 
             <div className="flex items-center justify-end flex-1 gap-4">
-                <form onSubmit={handleSearch} className="relative max-w-xs w-full">
-                <Input
-                    type="search"
-                    name="search"
-                    placeholder="Cari..."
-                    className="pl-4 pr-12 h-10 rounded-full bg-gray-700 border-gray-600 text-white"
-                />
-                <Button type="submit" size="icon" className="absolute right-0 top-0 h-10 w-10 rounded-full">
-                    <Search className="h-5 w-5" />
-                    <span className="sr-only">Cari</span>
-                </Button>
-                </form>
+                <ClientOnlySearchForm />
             </div>
         </div>
       </nav>
@@ -240,5 +258,3 @@ function FeatureItem({ icon: Icon, title, description }: { icon: React.ElementTy
         </div>
     )
 }
-
-    
