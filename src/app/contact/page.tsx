@@ -137,14 +137,14 @@ export default function ContactPage() {
                                     <Phone className="h-5 w-5 text-primary mt-1" />
                                     <div>
                                         <h4 className="font-medium">Telepon</h4>
-                                        <p className="text-muted-foreground">(021) 123-4567</p>
+                                        <p className="text-muted-foreground">(+62)898-6541-XXX</p>
                                     </div>
                                  </div>
                                 <div className="flex items-start gap-4">
                                     <MapPin className="h-5 w-5 text-primary mt-1" />
                                     <div>
                                         <h4 className="font-medium">Alamat</h4>
-                                        <p className="text-muted-foreground">Jl. Pendidikan No. 1, Karawang, Jawa Barat, Indonesia</p>
+                                        <p className="text-muted-foreground">Jl.Jalan pangkal Perjuangan (bypass), Karawang, Jawa Barat, Indonesia</p>
                                     </div>
                                 </div>
                             </CardContent>
@@ -200,7 +200,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="mt-8 border-t border-gray-700 pt-6 flex flex-col sm:flex-row items-center justify-between">
-              <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} SIAKAD TKJ. Hak Cipta Dilindungi.</p>
+              <p className="text-xs text-gray-400">&copy; {new Date().getFullYear()} SIAKAD TKJ by Azmi 2025 .Hak Cipta Dilindungi.</p>
             </div>
           </div>
         </footer>
